@@ -377,6 +377,18 @@ class CsvParserTest extends TestCase
         $this->assertEquals($record2[0], 'e');
     }
 
+    public function testSerializationWithPartialRecord(): void
+    {
+        $parser = Csv::getParser(';');
+        $parser->feed("a;b\nc;par");
+
+        $restored = Csv::hydrate(json_encode($parser));
+        $restored->feed("tial\n");
+        $restored->finish();
+
+        $this->assertSame([['a', 'b'], ['c', 'partial']], $restored->getRecords());
+    }
+
     public function testEndingWithNewLineString(): void
     {
         $parser = $this->parse(",,\n,,\n");
@@ -445,7 +457,6 @@ class CsvParserTest extends TestCase
         // Set lastCharType to StateMachine::CHAR_TYPE_RECORD_END. Use
         // reflection since it's not public and doesn't have a setter.
         $last_char_type = new \ReflectionProperty(Csv::class, 'lastCharType');
-        $last_char_type->setAccessible(true);
         $last_char_type->setValue($csv, StateMachine::CHAR_TYPE_RECORD_END);
         // Mock a machine.
         $machine = $this->getMockBuilder(StateMachine::class)
