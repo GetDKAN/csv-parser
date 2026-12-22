@@ -209,12 +209,10 @@ class Csv implements ParserInterface, \JsonSerializable
 
         foreach ($data as $property => $value) {
             $p = $reflector->getProperty($property);
-            $p->setAccessible(true);
             $p->setValue($object, $value);
         }
         // The machine property needs to be hydrated, so make a second pass.
         $p = $reflector->getProperty('machine');
-        $p->setAccessible(true);
         $machine = new StateMachine();
         $machine->stopRecording();
         $machine = MachineOfMachines::hydrate(json_encode($data->machine), $machine);

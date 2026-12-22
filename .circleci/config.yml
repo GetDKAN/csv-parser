@@ -176,5 +176,5 @@ workflows:
       - matrix-conditions:
           matrix:
             parameters:
-              version: ["8.4", "8.3", "8.2", "8.1", "8.0", "7.4"]
+              version: ["8.5", "8.4", "8.3", "8.2"]
               install-flags: ["", "--prefer-lowest"]
